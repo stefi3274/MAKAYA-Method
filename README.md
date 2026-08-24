@@ -17,7 +17,7 @@ Construit d'après le brief rempli par la cliente.
 ## Style (selon brief)
 Ambiance douce & apaisante. Bleu nuit #1e2d43 · terracotta #c06549 ·
 beige #e8dccb · blanc cassé #f7f2e9. Cormorant Garamond + Karla.
-Devise : « Chaque comportement a une fonction. Comprendre, c'est déjà changer. »
+Devise : « Vos Sommets : à portée de main ! »
 
 ## Formulaires (Supabase, slug 'makaya')
 - contact      → type 'contact'

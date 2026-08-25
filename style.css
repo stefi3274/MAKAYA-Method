@@ -109,12 +109,14 @@ header{position:sticky;top:0;z-index:60;background:rgba(247,242,233,.9);backdrop
 .hero-portrait .ph .cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.55rem;line-height:1.35;color:var(--beige)}
 .hero-card{position:absolute;left:-24px;bottom:42px;background:var(--blanc);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:13px;max-width:250px}
 .hero-card .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--terra-l));flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.2rem}
-.hero-card .tx b{font-size:.9rem;color:var(--nuit);display:block}
-.hero-card .tx span{font-size:.78rem;color:var(--muted)}
+.hero-card .tx b{font-size:.94rem;color:var(--nuit);display:block}
+.hero-card .tx span{font-size:.82rem;color:var(--muted-d)}
 
 /* ---------- Summit badge (hero decor) ---------- */
-.summit-badge{position:absolute;right:-16px;top:30px;background:linear-gradient(135deg,var(--terra-btn),var(--terra-d));color:#fff;border-radius:16px;padding:13px 17px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:11px;max-width:190px;font-size:.78rem;line-height:1.32;font-weight:600;animation:float 5.5s ease-in-out infinite;z-index:3}
-.summit-badge svg{width:24px;height:24px;flex:0 0 auto}
+.summit-badge{position:absolute;right:-20px;top:30px;background:linear-gradient(150deg,var(--nuit),#233247);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 34px -12px rgba(15,23,35,.6),0 0 0 1px rgba(255,255,255,.1);display:flex;align-items:center;gap:13px;max-width:240px;z-index:3;animation:float 5.5s ease-in-out infinite;border:1px solid rgba(232,180,158,.35)}
+.sb-ic{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--terra-btn),var(--terra-d));display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sb-ic svg{width:18px;height:18px}
+.sb-tx{font-size:.8rem;line-height:1.35;font-weight:600;color:var(--creme)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){.summit-badge{animation:none}}
 

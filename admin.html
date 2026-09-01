@@ -71,6 +71,7 @@
         <button class="tab" data-tab="image">🪪 Mon image</button>
         <button class="tab" data-tab="blog">✍️ Blog</button>
         <button class="tab" data-tab="temoignages">💬 Témoignages</button>
+        <button class="tab" data-tab="posts">🖼️ Posts réseaux</button>
         <button class="tab" data-tab="galerie">🖼️ Images &amp; flyers</button>
         <button class="tab" data-tab="abonnes">✉️ Abonnés</button>
       </div>
@@ -211,6 +212,42 @@
         <div id="temListe"></div>
       </div>
 
+      <div id="tab-posts" style="display:none">
+        <div class="post-gen">
+          <form class="form" id="postForm" style="margin-bottom:0">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--nuit);margin-bottom:16px">Créer un post</h3>
+            <p style="font-size:.86rem;color:var(--muted);margin-bottom:20px">Générez une image carrée (1080×1080) prête à publier sur Instagram ou Facebook.</p>
+
+            <div class="field">
+              <label>Catégorie</label>
+              <select id="postCat">
+                <option value="positif">Pensée positive</option>
+                <option value="conseil">Conseil</option>
+                <option value="livre">Livre à livre</option>
+              </select>
+            </div>
+
+            <div id="postLivreFields" style="display:none">
+              <div class="row">
+                <div class="field"><label>Titre du livre</label><input type="text" id="postTitre" placeholder="Ex. Atomic Habits"></div>
+                <div class="field"><label>Auteur</label><input type="text" id="postAuteur" placeholder="Ex. James Clear"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label id="postTexteLabel">Votre pensée *</label>
+              <textarea id="postTexte" placeholder="Écrivez ici…" style="min-height:130px"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="postDownload" style="width:100%;justify-content:center">Télécharger l'image (PNG)</button>
+          </form>
+
+          <div class="post-preview">
+            <canvas id="postCanvas" width="1080" height="1080"></canvas>
+          </div>
+        </div>
+      </div>
+
       <div id="tab-galerie" style="display:none">
         <form id="galForm" class="gal-upload">
           <div class="status-msg" id="galStatus"></div>
@@ -242,5 +279,6 @@
 <script src="js/admin-extras.js"></script>
 <script src="js/admin-blog.js"></script>
 <script src="js/admin-temoignages.js"></script>
+<script src="js/admin-posts.js"></script>
 </body>
 </html>

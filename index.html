@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://makaya-site.vercel.app/img/og-makaya.png">
 <meta property="og:url" content="https://makaya-site.vercel.app/">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <header>
@@ -112,6 +112,31 @@
         <p>Le changement se construit par étapes. Nous avançons ensemble, pas à pas, vers vos objectifs.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="pensees" id="pensees" data-cat="positif" aria-label="Pensées positives">
+  <canvas class="p-canvas" id="pCanvas" aria-hidden="true"></canvas>
+  <div class="p-peaks" aria-hidden="true">
+    <svg class="pk pk-b" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V120l160-70 150 60 170-90 190 100 160-60 190 80 170-70 250 90v80z"/></svg>
+    <svg class="pk pk-f" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V150l210-60 170 70 210-80 200 90 180-50 230 70 240-60v90z"/></svg>
+  </div>
+  <div class="wrap p-inner">
+    <div class="head reveal">
+      <span class="eyebrow on-dark center">Pensées positives</span>
+      <h2>Un peu de lumière, <em class="soft">chaque jour</em></h2>
+    </div>
+    <div class="p-stage" id="pStage">
+      <span class="p-pill"><i class="p-dot"></i><span id="pCat">Pensée positive</span></span>
+      <blockquote class="p-quote" id="pQuote"></blockquote>
+      <div class="p-src" id="pSrc"></div>
+    </div>
+    <div class="p-ctrl">
+      <button type="button" class="p-arrow" id="pPrev" aria-label="Pensée précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="p-dots" id="pDots" role="tablist" aria-label="Choisir une pensée"></div>
+      <button type="button" class="p-arrow" id="pNext" aria-label="Pensée suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="p-bar" aria-hidden="true"><i id="pBar"></i></div>
   </div>
 </section>
 
@@ -215,6 +240,8 @@
 
 <a class="wa-float" href="#" id="waFloat" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.4 2 7.8L.3 31.6l8-2.1c2.3 1.2 4.9 1.9 7.7 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.2c-2.5 0-4.8-.7-6.8-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2-2-4.4-2-6.8C3.2 9 9 3.2 16 3.2S28.8 9 28.8 16 23 28.6 16 28.6zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.2-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/></svg><span class="t">Écrivez-moi</span></a>
 <script src="js/main.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/pensees.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/branding.js"></script>

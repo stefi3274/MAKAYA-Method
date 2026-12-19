@@ -22,9 +22,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://makaya-site.vercel.app/img/og-makaya.png">
 <meta property="og:url" content="https://makaya-site.vercel.app/admin.html">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
-<body>
+<body class="admin-page">
+<div class="adm-bg" aria-hidden="true">
+  <canvas id="admCanvas"></canvas>
+  <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="rgba(233,169,59,.07)" d="M0 320V190l180-90 160 70 200-120 220 130 180-80 220 110 280-100v210z"/><path fill="rgba(192,101,73,.10)" d="M0 320V235l240-70 200 80 220-100 230 110 220-70 330 90v50z"/></svg>
+</div>
 
 <header>
   <div class="wrap nav">
@@ -60,23 +64,32 @@
     </div>
 
     <div id="panel" style="display:none">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:14px">
-        <h1 style="font-size:2rem;color:var(--nuit)">Votre espace</h1>
+      <div class="adm-top">
+        <div>
+          <span class="adm-date" id="admDate"></span>
+          <h1 id="admHello">Bonjour, <em>Mélissa</em></h1>
+          <p>Votre espace pour faire rayonner Makaya Method.</p>
+        </div>
         <button class="btn btn-ghost" id="logoutBtn">Se déconnecter</button>
       </div>
 
-      <div class="admin-tabs">
-        <button class="tab on" data-tab="bord">📊 Tableau de bord</button>
-        <button class="tab" data-tab="demandes">📋 Demandes</button>
-        <button class="tab" data-tab="image">🪪 Mon image</button>
-        <button class="tab" data-tab="blog">✍️ Blog</button>
-        <button class="tab" data-tab="temoignages">💬 Témoignages</button>
-        <button class="tab" data-tab="posts">🖼️ Posts réseaux</button>
-        <button class="tab" data-tab="galerie">🖼️ Images &amp; flyers</button>
-        <button class="tab" data-tab="abonnes">✉️ Abonnés</button>
+      <div class="admin-tabs" role="tablist">
+        <button class="tab on" data-tab="bord"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Tableau de bord</span></button>
+        <button class="tab" data-tab="demandes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Demandes</span></button>
+        <button class="tab" data-tab="image"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>Mon image</span></button>
+        <button class="tab" data-tab="blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Blog</span></button>
+        <button class="tab" data-tab="temoignages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Témoignages</span></button>
+        <button class="tab" data-tab="posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Posts réseaux</span></button>
+        <button class="tab" data-tab="galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Images &amp; flyers</span></button>
+        <button class="tab" data-tab="abonnes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span>Abonnés</span></button>
       </div>
 
       <div id="tab-bord">
+        <div class="adm-quick">
+          <button type="button" class="adm-q" data-go="posts"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span>Créer un post animé</span></button>
+          <button type="button" class="adm-q" data-go="blog"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span>Écrire un article</span></button>
+          <button type="button" class="adm-q" data-go="demandes"><span class="qi"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><span>Voir les demandes</span></button>
+        </div>
         <div class="stats-grid">
           <div class="stat stat-main"><span class="s-num" id="statTotal">—</span><span class="s-lbl">Demandes au total</span></div>
           <div class="stat stat-alert"><span class="s-num" id="statNouvelles">—</span><span class="s-lbl">Nouvelles à traiter</span></div>
@@ -220,7 +233,12 @@
 
             <div class="field">
               <label>Catégorie</label>
-              <select id="postCat">
+              <div class="cat-chips" id="postChips">
+                <button type="button" class="cat-chip on" data-cat="positif" style="--cc:#d98d72"><i></i>Pensée positive</button>
+                <button type="button" class="cat-chip" data-cat="conseil" style="--cc:#5b87b8"><i></i>Conseil</button>
+                <button type="button" class="cat-chip" data-cat="livre" style="--cc:#c9a765"><i></i>Livre à livre</button>
+              </div>
+              <select id="postCat" hidden>
                 <option value="positif">Pensée positive</option>
                 <option value="conseil">Conseil</option>
                 <option value="livre">Livre à livre</option>
@@ -239,11 +257,17 @@
               <textarea id="postTexte" placeholder="Écrivez ici…" style="min-height:130px"></textarea>
             </div>
 
-            <button type="button" class="btn btn-primary" id="postDownload" style="width:100%;justify-content:center">Télécharger l'image (PNG)</button>
+            <div class="post-actions">
+              <button type="button" class="btn btn-primary" id="postVideo">Télécharger la vidéo animée</button>
+              <button type="button" class="btn btn-ghost" id="postDownload">Image PNG</button>
+            </div>
+            <div class="post-note" id="postNote">Vidéo carrée 1080×1080, environ 8 secondes, prête pour Instagram, Facebook et WhatsApp.</div>
           </form>
 
           <div class="post-preview">
+            <span class="post-badge">Aperçu animé</span>
             <canvas id="postCanvas" width="1080" height="1080"></canvas>
+            <button type="button" class="post-replay" id="postReplay" aria-label="Rejouer l'animation">↻ Rejouer</button>
           </div>
         </div>
       </div>
@@ -280,5 +304,6 @@
 <script src="js/admin-blog.js"></script>
 <script src="js/admin-temoignages.js"></script>
 <script src="js/admin-posts.js"></script>
+<script src="js/admin-ui.js"></script>
 </body>
 </html>

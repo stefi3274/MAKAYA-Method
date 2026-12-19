@@ -19,6 +19,8 @@
     { cat: "livre", t: "La parole que l'on s'adresse à soi-même façonne la vie que l'on se construit.", titre: "Les Quatre Accords Toltèques", auteur: "Miguel Ruiz" }
   ];
 
+  window.MK_PENSEES = PENSEES;
+
   const CATS = {
     positif: { label: "Pensée positive", rgb: "238,156,126" },
     conseil: { label: "Conseil", rgb: "134,179,227" },
@@ -171,4 +173,50 @@
   }, { threshold: 0.25 }).observe(sec);
 
   render(idx);
+})();
+
+
+/* ============================================================
+   Ouverture de l'accueil : pensées positives dans l'arche
+   ============================================================ */
+(function () {
+  "use strict";
+  const box = document.getElementById("hpRot");
+  const P = window.MK_PENSEES;
+  if (!box || !P || !P.length) return;
+  const q = document.getElementById("hpQ"), cat = document.getElementById("hpCat"),
+        src = document.getElementById("hpSrc"), bar = document.getElementById("hpBar");
+  const LABEL = { positif: "Pensée positive", conseil: "Conseil", livre: "Livre à livre" };
+  const COL = { positif: "238,156,126", conseil: "134,179,227", livre: "233,194,107" };
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DUREE = 7000;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const portrait = box.closest(".hero-portrait");
+  let i = (Math.floor(Date.now() / 86400000) + 1) % P.length, timer = null, paused = false;
+
+  function render(k) {
+    const p = P[k];
+    cat.textContent = LABEL[p.cat];
+    cat.style.setProperty("--dc", "rgb(" + COL[p.cat] + ")");
+    if (portrait) portrait.setAttribute("data-cat", p.cat);
+    q.innerHTML = p.t.split(" ").map((w, n) => '<span class="w" style="--i:' + n + '">' + esc(w) + "</span>").join(" ");
+    src.textContent = p.titre ? p.titre + " · " + p.auteur : "";
+  }
+  function bump() { bar.classList.remove("run"); void bar.offsetWidth; if (!reduce) bar.classList.add("run"); }
+  function next(n) {
+    i = (i + n + P.length) % P.length;
+    if (reduce) { render(i); return; }
+    box.classList.add("out");
+    setTimeout(() => { render(i); box.classList.remove("out"); }, 420);
+  }
+  function loop() {
+    clearTimeout(timer); bump();
+    if (reduce || paused) return;
+    timer = setTimeout(() => { next(1); loop(); }, DUREE);
+  }
+  portrait.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); bar.style.animationPlayState = "paused"; });
+  portrait.addEventListener("mouseleave", () => { paused = false; bar.style.animationPlayState = "running"; loop(); });
+  portrait.addEventListener("click", () => { next(1); loop(); });
+  render(i); loop();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else loop(); });
 })();

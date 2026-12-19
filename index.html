@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://makaya-site.vercel.app/img/og-makaya.png">
 <meta property="og:url" content="https://makaya-site.vercel.app/">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 <header>
@@ -77,10 +77,16 @@
       <p class="hero-meta-line"><i></i>Maîtrise en éducation · Certificat ABA · Approche bienveillante</p>
     </div>
     <div class="hero-visual reveal d2">
-      <div class="hero-portrait">
+      <div class="hero-portrait" data-cat="positif">
+        <span class="hp-bg b-positif"></span><span class="hp-bg b-conseil"></span><span class="hp-bg b-livre"></span>
         <div class="ph">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 19l6.5-11L14 15l2.5-4L21 19"/><path d="M9.5 8L11 5.6 12.6 8"/></svg></div>
-          <div class="cap">« Vos sommets<br>à portée de main »</div>
+          <div class="hp" id="hpRot" aria-live="polite">
+            <span class="hp-cat" id="hpCat">Pensée positive</span>
+            <p class="hp-q" id="hpQ">Vos sommets, à portée de main.</p>
+            <span class="hp-src" id="hpSrc"></span>
+          </div>
+          <div class="hp-bar" aria-hidden="true"><i id="hpBar"></i></div>
         </div>
       </div>
       <div class="hero-card">

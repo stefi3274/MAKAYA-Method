@@ -85,9 +85,12 @@
     wipe.className = "pt-wipe"; wipe.setAttribute("aria-hidden", "true");
     wipe.innerHTML = "<i></i>";
     root.appendChild(wipe);
-    let arrived = false;
-    try { arrived = sessionStorage.getItem("mk-pt") === "1"; sessionStorage.removeItem("mk-pt"); } catch (e) {}
+    const STYLES = { "index.html": "iris", "": "iris", "a-propos.html": "wipe", "services.html": "rise", "temoignages.html": "diag", "blog.html": "blinds", "rendez-vous.html": "glow", "contact.html": "curtain" };
+    const styleFor = p => STYLES[(p.split("/").pop() || "")] || "wipe";
+    let arrived = null;
+    try { arrived = sessionStorage.getItem("mk-pt"); sessionStorage.removeItem("mk-pt"); } catch (e) {}
     if (arrived && !reduce) {
+      root.setAttribute("data-pt", arrived === "1" ? "wipe" : arrived);
       root.classList.add("pt-arrived");
       setTimeout(() => root.classList.remove("pt-arrived"), 1200);
     }
@@ -101,7 +104,9 @@
       if (u.origin !== location.origin || !/\.html?$|\/$/.test(u.pathname)) return;
       if (u.pathname === location.pathname && u.search === location.search) return;
       e.preventDefault();
-      try { sessionStorage.setItem("mk-pt", "1"); } catch (_) {}
+      const st = styleFor(u.pathname);
+      try { sessionStorage.setItem("mk-pt", st); } catch (_) {}
+      root.setAttribute("data-pt", st);
       root.classList.add("pt-leaving");
       setTimeout(() => { location.href = a.href; }, 460);
     });
